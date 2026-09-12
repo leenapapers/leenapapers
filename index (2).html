@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="m4iT962J-L79ziXRX2u56vSLoQdg4V823W7LZVea08E" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <!-- SEO Meta Tags -->
+    <title>Leena Papers - Mobile Document Generator and Sinhala Word Editor</title>
+    <meta name="title" content="Leena Papers - Mobile Document Generator & Sinhala Word Editor">
+    <meta name="description" content="Easily create and edit Word & PDF documents on mobile with Leena Papers. Convert English text into Sinhala documents quickly and download instantly for free!">
+    <meta name="keywords" content="leena papers, leenapapers, mobile document generator, word editor mobile, pdf to word, word to pdf converter, english to sinhala converter, sinhala word generator, free document creator">
+    <meta name="author" content="Leena Papers">
+    <meta name="robots" content="index, follow">
+
+    <!-- Social Media / Open Graph Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://leenapapers.wuaze.com/">
+    <meta property="og:title" content="Leena Papers - Mobile Document Generator & Sinhala Word Editor">
+    <meta property="og:description" content="Create & edit Word & PDF documents easily on mobile. Convert PDF to Word and Word to PDF for free!">
+    <meta property="og:site_name" content="Leena Papers">
+
+    <!-- Google Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Leena Papers",
+      "url": "https://leenapapers.wuaze.com/",
+      "description": "A free web application to generate documents, edit Word files easily on mobile, convert PDF to Word and Word to PDF.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- PDF.js Library for Reading Uploaded PDFs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <!-- HTML2PDF Library for Mobile PDF Exporting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+  :root {
+    --bg-color: #f3f4f6;
+    --panel-bg: #ffffff;
+    --primary-green: #1dbf73;
+    --dark-green: #103828;
+    --danger: #e11d48;
+    --text-dark: #0f172a;
+    --border: #d1d5db;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-color);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--dark-green);
+    color: #ffffff;
+    padding: 14px 20px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header .brand span { color: var(--primary-green); }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .card h2 {
+    font-size: 1.1rem;
+    color: var(--dark-green);
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+
+  textarea {
+    width: 100%;
+    height: 160px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    resize: vertical;
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 2px rgba(29, 191, 115, 0.2);
+  }
+
+  .btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-green);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn:active { transform: scale(0.98); }
+  .btn.dark { background: var(--dark-green); }
+  .btn.outline {
+    background: transparent;
+    border: 1.5px solid var(--primary-green);
+    color: var(--dark-green);
+  }
+  .btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+  }
+
+  /* Progress Bar Styling */
+  .progress-container {
+    width: 100%;
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 12px 0;
+    display: none;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--primary-green);
+    transition: width 0.3s ease;
+  }
+
+  .status-text {
+    font-size: 0.85rem;
+    color: #4b5563;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  /* Word Environment / View Screen */
+  #viewScreen {
+    display: none;
+    background: #e2e8f0;
+    min-height: 100vh;
+    padding-bottom: 50px;
+  }
+
+  .view-header {
+    background: var(--dark-green);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 101;
+  }
+
+  .view-header .btn-sm {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    width: auto;
+  }
+
+  .word-environment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 10px;
+  }
+
+  .paper {
+    background: #ffffff;
+    width: 100%;
+    max-width: 750px;
+    min-height: 900px;
+    padding: 35px 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    position: relative;
+    border: 1px solid #cbd5e1;
+  }
+
+  @media (min-width: 600px) {
+    .paper { padding: 50px; }
+  }
+
+  .heading-out {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--dark-green);
+    margin-bottom: 12px;
+    word-break: break-word;
+  }
+
+  .para-out {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #1e293b;
+  }
+
+  .page-number {
+    position: absolute;
+    bottom: 15px;
+    right: 25px;
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+
+  .bottom-download-section {
+    width: 100%;
+    max-width: 750px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">leena <span>paper</span></div>
+  <span style="font-size: 0.8rem; opacity: 0.8;">Mobile Doc Editor</span>
+</header>
+
+<!-- HOME / INPUT SCREEN -->
+<div id="homeScreen" class="container">
+  
+  <!-- 1. Import PDF or Text -->
+  <div class="card">
+    <h2>1. Import File (PDF / TXT / DOC)</h2>
+    <input type="file" id="fileInput" accept=".pdf,.txt" onchange="handleFileUpload(event)" style="display: none;">
+    <button class="btn outline" onclick="document.getElementById('fileInput').click()">
+      📁 Choose PDF or Text File
+    </button>
+  </div>
+
+  <!-- 2. Type or Paste Note -->
+  <div class="card">
+    <h2>2. Or Type / Paste Note</h2>
+    <textarea id="noteInput" placeholder="Type or paste your note here..." oninput="onTextChange()"></textarea>
+  </div>
+
+  <!-- Progress Bar & Status -->
+  <div class="progress-container" id="progressContainer">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div class="status-text" id="statusText"></div>
+
+  <!-- Action Buttons -->
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <button class="btn dark" id="btnCreateDoc" onclick="createDocument('word')" disabled>
+      ⚙️ Create Word Document (.doc)
+    </button>
+
+    <button class="btn dark" id="btnCreatePdf" onclick="createDocument('pdf')" disabled style="background: #092419;">
+      📄 Create PDF Document (.pdf)
+    </button>
+
+    <button class="btn" id="btnViewDoc" onclick="openViewScreen()" style="display: none;">
+      👀 View Document
+    </button>
+  </div>
+
+</div>
+
+<!-- WORD ENVIRONMENT / VIEW SCREEN -->
+<div id="viewScreen">
+  <div class="view-header">
+    <button class="btn outline btn-sm" style="color: #fff; border-color: #fff;" onclick="goBackHome()">
+      ⬅️ Back
+    </button>
+    <div style="display: flex; gap: 8px;">
+      <button class="btn btn-sm" onclick="downloadWordDoc()">
+        📥 Word
+      </button>
+      <button class="btn btn-sm" style="background: #092419;" onclick="downloadPDFDoc()">
+        📄 PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="word-environment">
+    <!-- Rendered Document Pages -->
+    <div id="paperContainer" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px;"></div>
+
+    <!-- Bottom Download Section -->
+    <div class="bottom-download-section">
+      <h3 style="margin: 0 0 10px 0; font-size: 1rem; color: var(--dark-green); text-align: center;">📥 Download Your Document</h3>
+      <button class="btn dark" onclick="downloadWordDoc()">
+        📥 Download Word (.doc)
+      </button>
+      <button class="btn" onclick="downloadPDFDoc()" style="background: #092419;">
+        📄 Download PDF (.pdf)
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+
+  let extractedContent = '';
+  let documentPages = [];
+
+  // 1. Text input change handler
+  function onTextChange() {
+    const text = document.getElementById('noteInput').value.trim();
+    const btnCreate = document.getElementById('btnCreateDoc');
+    const btnCreatePdf = document.getElementById('btnCreatePdf');
+    
+    if (text.length > 0) {
+      extractedContent = text;
+      btnCreate.disabled = false;
+      btnCreatePdf.disabled = false;
+      document.getElementById('statusText').textContent = "Ready to create document!";
+    } else {
+      btnCreate.disabled = true;
+      btnCreatePdf.disabled = true;
+      document.getElementById('statusText').textContent = "";
+    }
+  }
+
+  // 2. Handle File Upload (PDF or TXT) with Progress Bar
+  async function handleFileUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const progressContainer = document.getElementById('progressContainer');
+    const progressBar = document.getElementById('progressBar');
+    const statusText = document.getElementById('statusText');
+    const btnCreate = document.getElementById('btnCreateDoc');
+    const btnCreatePdf = document.getElementById('btnCreatePdf');
+
+    progressContainer.style.display = 'block';
+    progressBar.style.width = '10%';
+    statusText.textContent = 'Uploading & Reading file...';
+    btnCreate.disabled = true;
+    btnCreatePdf.disabled = true;
+
+    try {
+      let textResult = '';
+
+      if (file.type === 'application/pdf' || file.name.endsWith('.pdf')) {
+        const arrayBuffer = await file.arrayBuffer();
+        progressBar.style.width = '40%';
+        
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const totalPages = pdf.numPages;
+
+        for (let i = 1; i <= totalPages; i++) {
+          const page = await pdf.getPage(i);
+          const textContent = await page.getTextContent();
+          const pageText = textContent.items.map(item => item.str).join(' ');
+          textResult += (i > 1 ? '\n\n---\n\n' : '') + pageText;
+
+          let currentProgress = 40 + Math.floor((i / totalPages) * 50);
+          progressBar.style.width = currentProgress + '%';
+        }
+      } else {
+        textResult = await file.text();
+        progressBar.style.width = '90%';
+      }
+
+      extractedContent = textResult;
+      document.getElementById('noteInput').value = textResult;
+      
+      progressBar.style.width = '100%';
+      statusText.textContent = '✓ Upload complete!';
+      statusText.style.color = '#059669';
+
+      btnCreate.disabled = false;
+      btnCreatePdf.disabled = false;
+
+      setTimeout(() => {
+        progressContainer.style.display = 'none';
+        progressBar.style.width = '0%';
+      }, 1500);
+
+    } catch (err) {
+      statusText.textContent = '❌ Failed to read file.';
+      statusText.style.color = '#e11d48';
+      console.error(err);
+    }
+  }
+
+  // 3. Create Document Logic
+  function createDocument(type) {
+    const progressContainer = document.getElementById('progressContainer');
+    const progressBar = document.getElementById('progressBar');
+    const statusText = document.getElementById('statusText');
+    const btnViewDoc = document.getElementById('btnViewDoc');
+
+    progressContainer.style.display = 'block';
+    progressBar.style.width = '20%';
+    statusText.textContent = `Creating ${type.toUpperCase()} document pages...`;
+    statusText.style.color = '#4b5563';
+
+    setTimeout(() => { progressBar.style.width = '60%'; }, 300);
+
+    setTimeout(() => {
+      const rawText = document.getElementById('noteInput').value.trim();
+      const pageBlocks = rawText.split(/\n\s*---\s*\n/);
+
+      documentPages = pageBlocks.map(block => {
+        const lines = block.trim().split('\n');
+        return {
+          heading: lines[0] || 'Document Page',
+          content: lines.slice(1).join('\n') || lines[0]
+        };
+      });
+
+      progressBar.style.width = '100%';
+      statusText.textContent = '✓ Document Created Successfully!';
+      statusText.style.color = '#059669';
+
+      btnViewDoc.style.display = 'flex';
+
+      setTimeout(() => {
+        progressContainer.style.display = 'none';
+      }, 1000);
+
+    }, 800);
+  }
+
+  // 4. Open Document View Screen
+  function openViewScreen() {
+    document.getElementById('homeScreen').classList.add('hidden');
+    document.getElementById('viewScreen').style.display = 'block';
+    renderPaperPages();
+    window.scrollTo(0, 0);
+  }
+
+  // 5. Back to Home Screen
+  function goBackHome() {
+    document.getElementById('viewScreen').style.display = 'none';
+    document.getElementById('homeScreen').classList.remove('hidden');
+  }
+
+  // 6. Render A4 Paper Layout
+  function renderPaperPages() {
+    const container = document.getElementById('paperContainer');
+    container.innerHTML = '';
+
+    documentPages.forEach((p, idx) => {
+      const paper = document.createElement('div');
+      paper.className = 'paper';
+
+      paper.innerHTML = `
+        <div class="heading-out">${p.heading}</div>
+        <div class="para-out">${p.content}</div>
+        <div class="page-number">Page ${idx + 1} of ${documentPages.length}</div>
+      `;
+      container.appendChild(paper);
+    });
+  }
+
+  // 7. Download Word Document (.doc)
+  function downloadWordDoc() {
+    let htmlContent = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><title>Leena Papers Document</title></head><body>`;
+    
+    documentPages.forEach((p) => {
+      htmlContent += `<div style="page-break-after:always; font-family:Arial, sans-serif; padding: 20px;">
+        <h1 style="color:#103828;">${p.heading}</h1>
+        <p style="color:#1e293b; font-size:14pt; line-height:1.6;">${p.content.replace(/\n/g, '<br>')}</p>
+      </div>`;
+    });
+    htmlContent += `</body></html>`;
+
+    const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'leena_paper_document.doc';
+    a.click();
+  }
+
+  // 8. Download PDF Document (.pdf)
+  function downloadPDFDoc() {
+    const element = document.getElementById('paperContainer');
+    const opt = {
+      margin:       0.3,
+      filename:     'leena_paper_document.pdf',
+      image:        { type: 'jpeg', quality: 0.98 },
+      html2canvas:  { scale: 2 },
+      jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+    };
+
+    html2pdf().set(opt).from(element).save();
+  }
+</script>
+
+</body>
+</html>
