@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <!-- Google Search Console Verification -->
- 
+    <meta name="google-site-verification" content="m4iT962J-L79ziXRX2u56vSLoQdg4V823W7LZVea08E" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
@@ -13,10 +13,11 @@
     <meta name="keywords" content="leena papers, leenapapers, mobile document generator, word editor mobile, pdf to word, word to pdf converter, english to sinhala converter, sinhala word generator, free document creator">
     <meta name="author" content="Leena Papers">
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://leenapapers.github.io/leenapapers/" />
 
     <!-- Social Media / Open Graph Meta Tags -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://leenapapers.wuaze.com/">
+    <meta property="og:url" content="https://leenapapers.github.io/leenapapers/">
     <meta property="og:title" content="Leena Papers - Mobile Document Generator & Sinhala Word Editor">
     <meta property="og:description" content="Create & edit Word & PDF documents easily on mobile. Convert PDF to Word and Word to PDF for free!">
     <meta property="og:site_name" content="Leena Papers">
@@ -27,7 +28,7 @@
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Leena Papers",
-      "url": "https://leenapapers.wuaze.com/",
+      "url": "https://leenapapers.github.io/leenapapers/",
       "description": "A free web application to generate documents, edit Word files easily on mobile, convert PDF to Word and Word to PDF.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
@@ -47,6 +48,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
     <!-- HTML2PDF Library for Mobile PDF Exporting -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Mammoth.js for Reading Word (.docx) Files -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 
 <style>
   :root {
@@ -278,12 +281,12 @@
 <!-- HOME / INPUT SCREEN -->
 <div id="homeScreen" class="container">
   
-  <!-- 1. Import PDF or Text -->
+  <!-- 1. Import PDF, TXT or DOCX -->
   <div class="card">
-    <h2>1. Import File (PDF / TXT / DOC)</h2>
-    <input type="file" id="fileInput" accept=".pdf,.txt" onchange="handleFileUpload(event)" style="display: none;">
+    <h2>1. Import File (PDF / TXT / DOCX)</h2>
+    <input type="file" id="fileInput" accept=".pdf,.txt,.docx" onchange="handleFileUpload(event)" style="display: none;">
     <button class="btn outline" onclick="document.getElementById('fileInput').click()">
-      📁 Choose PDF or Text File
+      📁 Choose PDF, DOCX or Text File
     </button>
   </div>
 
@@ -349,6 +352,42 @@
   </div>
 </div>
 
+<!-- Footer with Terms Link -->
+<footer style="text-align: center; padding: 20px; font-size: 13px; color: #666; border-top: 1px solid #e0e0e0; margin-top: 40px; font-family: sans-serif;">
+    <p>© 2026 Leena Papers | <a href="#" onclick="openTerms(event)" style="color: #007bff; text-decoration: underline; font-weight: bold;">Terms of Service</a></p>
+</footer>
+
+<!-- Terms of Service Modal (Popup) -->
+<div id="termsModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center;">
+    <div style="background: #ffffff; width: 90%; max-width: 500px; padding: 25px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); font-family: Arial, sans-serif; box-sizing: border-box;">
+        
+        <h3 style="margin-top: 0; color: #222; border-bottom: 2px solid #007bff; padding-bottom: 8px;">Terms of Service</h3>
+        
+        <p style="font-size: 13.5px; color: #444; line-height: 1.5;">
+            Welcome to <strong>Leena Papers</strong>. By using our tool, you agree to the following terms:
+        </p>
+        
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; line-height: 1.6;">
+            <li style="margin-bottom: 8px;">
+                <strong>Open & Free:</strong> 100% free to use for students, professionals, and businesses.
+            </li>
+            <li style="margin-bottom: 8px;">
+                <strong>100% Client-Side Privacy:</strong> All processing and document conversions run entirely within your local browser. No files or data are uploaded, saved, or stored on external servers.
+            </li>
+            <li style="margin-bottom: 8px;">
+                <strong>Acceptable Use:</strong> Unlawful, malicious, or harmful activities are strictly prohibited.
+            </li>
+            <li style="margin-bottom: 8px;">
+                <strong>Disclaimer:</strong> Provided "AS IS" without express or implied warranties.
+            </li>
+        </ul>
+
+        <div style="text-align: right; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;">
+            <button onclick="closeTerms()" style="background: #007bff; color: #ffffff; border: none; padding: 8px 18px; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: bold;">Close</button>
+        </div>
+    </div>
+</div>
+
 <script>
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
 
@@ -373,7 +412,7 @@
     }
   }
 
-  // 2. Handle File Upload (PDF or TXT) with Progress Bar
+  // 2. Handle File Upload (PDF, TXT, DOCX) with Progress Bar
   async function handleFileUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -387,6 +426,7 @@
     progressContainer.style.display = 'block';
     progressBar.style.width = '10%';
     statusText.textContent = 'Uploading & Reading file...';
+    statusText.style.color = '#4b5563';
     btnCreate.disabled = true;
     btnCreatePdf.disabled = true;
 
@@ -409,6 +449,13 @@
           let currentProgress = 40 + Math.floor((i / totalPages) * 50);
           progressBar.style.width = currentProgress + '%';
         }
+      } else if (file.name.endsWith('.docx')) {
+        const arrayBuffer = await file.arrayBuffer();
+        progressBar.style.width = '60%';
+        
+        const result = await mammoth.extractRawText({ arrayBuffer: arrayBuffer });
+        textResult = result.value;
+        progressBar.style.width = '90%';
       } else {
         textResult = await file.text();
         progressBar.style.width = '90%';
@@ -540,51 +587,16 @@
 
     html2pdf().set(opt).from(element).save();
   }
-</script>
-<!-- Footer -->
-<footer style="text-align: center; padding: 20px; font-size: 13px; color: #666; border-top: 1px solid #eee; margin-top: 40px; font-family: sans-serif;">
-    <p>© 2026 Leena Papers | <a href="#" onclick="openTerms(event)" style="color: #007bff; text-decoration: underline; font-weight: bold;">Terms of Service</a></p>
-</footer>
 
-<!-- Terms Modal (Popup) -->
-<div id="termsModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center;">
-    <div style="background: #ffffff; width: 90%; max-width: 500px; padding: 25px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); font-family: Arial, sans-serif; box-sizing: border-box;">
-        
-        <h3 style="margin-top: 0; color: #222; border-bottom: 2px solid #007bff; padding-bottom: 8px;">Terms of Service</h3>
-        
-        <p style="font-size: 13.5px; color: #444; line-height: 1.5;">
-            Welcome to <strong>Leena Papers</strong>. By using our tool, you agree to the following terms:
-        </p>
-        
-        <ul style="font-size: 13px; color: #555; padding-left: 18px; line-height: 1.6;">
-            <li style="margin-bottom: 8px;">
-                <strong>Open & Free:</strong> 100% free to use for students, professionals, and businesses.
-            </li>
-            <li style="margin-bottom: 8px;">
-                <strong>100% Client-Side Privacy:</strong> All processing and document conversions run entirely within your local browser. No files or data are uploaded, saved, or stored on external servers.
-            </li>
-            <li style="margin-bottom: 8px;">
-                <strong>Acceptable Use:</strong> Unlawful, malicious, or harmful activities are strictly prohibited.
-            </li>
-            <li style="margin-bottom: 8px;">
-                <strong>Disclaimer:</strong> Provided "AS IS" without express or implied warranties.
-            </li>
-        </ul>
-
-        <div style="text-align: right; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;">
-            <button onclick="closeTerms()" style="background: #007bff; color: #ffffff; border: none; padding: 8px 18px; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: bold;">Close</button>
-        </div>
-    </div>
-</div>
-
-<script>
-function openTerms(e) {
+  // 9. Terms Modal Functions
+  function openTerms(e) {
     e.preventDefault();
     document.getElementById('termsModal').style.display = 'flex';
-}
-function closeTerms() {
+  }
+  function closeTerms() {
     document.getElementById('termsModal').style.display = 'none';
-}
+  }
 </script>
+
 </body>
 </html>
