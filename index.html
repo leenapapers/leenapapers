@@ -9,8 +9,8 @@
     <!-- SEO Meta Tags -->
     <title>Leena Papers - Mobile Document Generator and Sinhala Word Editor</title>
     <meta name="title" content="Leena Papers - Mobile Document Generator & Sinhala Word Editor">
-    <meta name="description" content="Easily create and edit Word & PDF documents on mobile with Leena Papers. Convert English text into Sinhala documents quickly and download instantly for free!">
-    <meta name="keywords" content="leena papers, leenapapers, mobile document generator, word editor mobile, pdf to word, word to pdf converter, english to sinhala converter, sinhala word generator, free document creator">
+    <meta name="description" content="Easily create, edit, and convert Word & PDF documents on mobile with Leena Papers. Keep original formatting, colors, headers, and lists intact!">
+    <meta name="keywords" content="leena papers, mobile document generator, word editor mobile, pdf to word, word to pdf converter, english to sinhala converter, formatted document editor">
     <meta name="author" content="Leena Papers">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://leenapapers.github.io/leenapapers/" />
@@ -19,7 +19,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://leenapapers.github.io/leenapapers/">
     <meta property="og:title" content="Leena Papers - Mobile Document Generator & Sinhala Word Editor">
-    <meta property="og:description" content="Create & edit Word & PDF documents easily on mobile. Convert PDF to Word and Word to PDF for free!">
+    <meta property="og:description" content="Create & edit Word & PDF documents easily on mobile. Convert PDF to Word and Word to PDF with full formatting!">
     <meta property="og:site_name" content="Leena Papers">
 
     <!-- Google Schema Markup -->
@@ -110,22 +110,50 @@
     margin-bottom: 12px;
   }
 
-  textarea {
+  /* Rich Editable Document Container */
+  .document-editor {
     width: 100%;
-    height: 160px;
-    padding: 12px;
+    min-height: 280px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 18px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    font-size: 0.95rem;
-    font-family: inherit;
-    resize: vertical;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    background: #ffffff;
+    color: #1e293b;
+    outline: none;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
   }
 
-  textarea:focus {
-    outline: none;
+  .document-editor:focus {
     border-color: var(--primary-green);
     box-shadow: 0 0 0 2px rgba(29, 191, 115, 0.2);
   }
+
+  .document-editor:empty:before {
+    content: attr(placeholder);
+    color: #94a3b8;
+  }
+
+  /* Preserved Styles Inside Editor & Exported Docs */
+  .document-editor h1, .document-editor h2, .document-editor h3 {
+    color: var(--dark-green);
+    margin-top: 14px;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .document-editor h1 { font-size: 1.6rem; border-bottom: 2px solid var(--primary-green); padding-bottom: 4px; }
+  .document-editor h2 { font-size: 1.3rem; }
+  .document-editor h3 { font-size: 1.1rem; }
+  .document-editor p { margin-bottom: 10px; }
+  .document-editor ul, .document-editor ol {
+    padding-left: 24px;
+    margin-bottom: 12px;
+  }
+  .document-editor li { margin-bottom: 4px; }
 
   .btn {
     width: 100%;
@@ -182,93 +210,25 @@
     margin-bottom: 10px;
   }
 
-  /* Word Environment / View Screen */
-  #viewScreen {
-    display: none;
-    background: #e2e8f0;
-    min-height: 100vh;
-    padding-bottom: 50px;
-  }
-
-  .view-header {
-    background: var(--dark-green);
-    padding: 12px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 101;
-  }
-
-  .view-header .btn-sm {
-    padding: 8px 12px;
-    font-size: 0.85rem;
-    width: auto;
-  }
-
-  .word-environment {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    padding: 20px 10px;
-  }
-
-  .paper {
+  /* Invisible PDF Export Renderer */
+  #pdfRenderArea {
+    position: absolute;
+    left: -9999px;
+    top: -9999px;
+    width: 750px;
     background: #ffffff;
-    width: 100%;
-    max-width: 750px;
-    min-height: 900px;
-    padding: 35px 25px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    border-radius: 4px;
-    position: relative;
-    border: 1px solid #cbd5e1;
-  }
-
-  @media (min-width: 600px) {
-    .paper { padding: 50px; }
-  }
-
-  .heading-out {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--dark-green);
-    margin-bottom: 12px;
-    word-break: break-word;
-  }
-
-  .para-out {
-    font-size: 1.05rem;
-    line-height: 1.75;
-    white-space: pre-wrap;
-    word-break: break-word;
+    padding: 40px;
+    font-family: 'Inter', sans-serif;
     color: #1e293b;
   }
 
-  .page-number {
-    position: absolute;
-    bottom: 15px;
-    right: 25px;
-    font-size: 0.8rem;
-    color: #94a3b8;
+  #pdfRenderArea h1, #pdfRenderArea h2, #pdfRenderArea h3 {
+    color: var(--dark-green);
   }
 
-  .bottom-download-section {
-    width: 100%;
-    max-width: 750px;
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    background: #ffffff;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  #pdfRenderArea ul, #pdfRenderArea ol {
+    padding-left: 24px;
   }
-
-  .hidden { display: none !important; }
 </style>
 </head>
 <body>
@@ -278,10 +238,10 @@
   <span style="font-size: 0.8rem; opacity: 0.8;">Mobile Doc Editor</span>
 </header>
 
-<!-- HOME / INPUT SCREEN -->
-<div id="homeScreen" class="container">
+<!-- MAIN APP SCREEN -->
+<div class="container">
   
-  <!-- 1. Import PDF, TXT or DOCX -->
+  <!-- 1. Import File (PDF, TXT, DOCX) -->
   <div class="card">
     <h2>1. Import File (PDF / TXT / DOCX)</h2>
     <input type="file" id="fileInput" accept=".pdf,.txt,.docx" onchange="handleFileUpload(event)" style="display: none;">
@@ -290,10 +250,10 @@
     </button>
   </div>
 
-  <!-- 2. Type or Paste Note -->
+  <!-- 2. Formatted Document Editor -->
   <div class="card">
-    <h2>2. Or Type / Paste Note</h2>
-    <textarea id="noteInput" placeholder="Type or paste your note here..." oninput="onTextChange()"></textarea>
+    <h2>2. Type, Edit or Paste Note</h2>
+    <div id="noteInput" contenteditable="true" class="document-editor" placeholder="Type or paste your content here..." oninput="onTextChange()"></div>
   </div>
 
   <!-- Progress Bar & Status -->
@@ -302,55 +262,21 @@
   </div>
   <div class="status-text" id="statusText"></div>
 
-  <!-- Action Buttons -->
+  <!-- Direct Download Action Buttons -->
   <div style="display: flex; flex-direction: column; gap: 12px;">
-    <button class="btn dark" id="btnCreateDoc" onclick="createDocument('word')" disabled>
-      ⚙️ Create Word Document (.doc)
+    <button class="btn dark" id="btnDownloadWord" onclick="downloadWordDoc()" disabled>
+      📥 Download Word (.doc)
     </button>
 
-    <button class="btn dark" id="btnCreatePdf" onclick="createDocument('pdf')" disabled style="background: #092419;">
-      📄 Create PDF Document (.pdf)
-    </button>
-
-    <button class="btn" id="btnViewDoc" onclick="openViewScreen()" style="display: none;">
-      👀 View Document
+    <button class="btn dark" id="btnDownloadPdf" onclick="downloadPDFDoc()" disabled style="background: #092419;">
+      📄 Download PDF (.pdf)
     </button>
   </div>
 
 </div>
 
-<!-- WORD ENVIRONMENT / VIEW SCREEN -->
-<div id="viewScreen">
-  <div class="view-header">
-    <button class="btn outline btn-sm" style="color: #fff; border-color: #fff;" onclick="goBackHome()">
-      ⬅️ Back
-    </button>
-    <div style="display: flex; gap: 8px;">
-      <button class="btn btn-sm" onclick="downloadWordDoc()">
-        📥 Word
-      </button>
-      <button class="btn btn-sm" style="background: #092419;" onclick="downloadPDFDoc()">
-        📄 PDF
-      </button>
-    </div>
-  </div>
-
-  <div class="word-environment">
-    <!-- Rendered Document Pages -->
-    <div id="paperContainer" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px;"></div>
-
-    <!-- Bottom Download Section -->
-    <div class="bottom-download-section">
-      <h3 style="margin: 0 0 10px 0; font-size: 1rem; color: var(--dark-green); text-align: center;">📥 Download Your Document</h3>
-      <button class="btn dark" onclick="downloadWordDoc()">
-        📥 Download Word (.doc)
-      </button>
-      <button class="btn" onclick="downloadPDFDoc()" style="background: #092419;">
-        📄 Download PDF (.pdf)
-      </button>
-    </div>
-  </div>
-</div>
+<!-- Hidden Container for Formatting PDF Downloads -->
+<div id="pdfRenderArea"></div>
 
 <!-- Footer with Terms Link -->
 <footer style="text-align: center; padding: 20px; font-size: 13px; color: #666; border-top: 1px solid #e0e0e0; margin-top: 40px; font-family: sans-serif;">
@@ -391,28 +317,74 @@
 <script>
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
 
-  let extractedContent = '';
-  let documentPages = [];
+  // Enable/Disable Action Buttons
+  function updateActionButtons(enable) {
+    document.getElementById('btnDownloadWord').disabled = !enable;
+    document.getElementById('btnDownloadPdf').disabled = !enable;
+  }
 
-  // 1. Text input change handler
+  // 1. Live Text Input Change Handler
   function onTextChange() {
-    const text = document.getElementById('noteInput').value.trim();
-    const btnCreate = document.getElementById('btnCreateDoc');
-    const btnCreatePdf = document.getElementById('btnCreatePdf');
+    const editor = document.getElementById('noteInput');
+    const hasContent = editor.innerText.trim().length > 0;
     
-    if (text.length > 0) {
-      extractedContent = text;
-      btnCreate.disabled = false;
-      btnCreatePdf.disabled = false;
-      document.getElementById('statusText').textContent = "Ready to create document!";
+    updateActionButtons(hasContent);
+    if (hasContent) {
+      document.getElementById('statusText').textContent = "Ready to download document!";
+      document.getElementById('statusText').style.color = '#059669';
     } else {
-      btnCreate.disabled = true;
-      btnCreatePdf.disabled = true;
       document.getElementById('statusText').textContent = "";
     }
   }
 
-  // 2. Handle File Upload (PDF, TXT, DOCX) with Progress Bar
+  // Helper Function: Format plain text line-by-line into clean HTML Structure (Headings, Lists 1/2/3, Bullets)
+  function parseTextToFormattedHtml(rawText) {
+    const lines = rawText.split('\n');
+    let html = '';
+    let inUl = false;
+    let inOl = false;
+
+    lines.forEach((line) => {
+      const trimmed = line.trim();
+      if (!trimmed) {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+        return;
+      }
+
+      // Check Bullet Points (-, *, •)
+      if (/^[\-\*•]\s+/.test(trimmed)) {
+        if (inOl) { html += '</ol>'; inOl = false; }
+        if (!inUl) { html += '<ul>'; inUl = true; }
+        html += `<li>${trimmed.replace(/^[\-\*•]\s+/, '')}</li>`;
+      }
+      // Check Numbered Lists (1., 1), 2., etc.)
+      else if (/^\d+[\.\)]\s+/.test(trimmed)) {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (!inOl) { html += '<ol>'; inOl = true; }
+        html += `<li>${trimmed.replace(/^\d+[\.\)]\s+/, '')}</li>`;
+      }
+      // Check Headings / Titles (Short uppercase or non-punctuated short headers)
+      else if (trimmed.length < 50 && !trimmed.endsWith('.')) {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+        html += `<h2>${trimmed}</h2>`;
+      }
+      // Paragraphs
+      else {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+        html += `<p>${trimmed}</p>`;
+      }
+    });
+
+    if (inUl) html += '</ul>';
+    if (inOl) html += '</ol>';
+
+    return html;
+  }
+
+  // 2. Handle File Upload (PDF, TXT, DOCX) preserving HTML Formatting & Colors
   async function handleFileUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -420,56 +392,60 @@
     const progressContainer = document.getElementById('progressContainer');
     const progressBar = document.getElementById('progressBar');
     const statusText = document.getElementById('statusText');
-    const btnCreate = document.getElementById('btnCreateDoc');
-    const btnCreatePdf = document.getElementById('btnCreatePdf');
+    const editor = document.getElementById('noteInput');
 
     progressContainer.style.display = 'block';
     progressBar.style.width = '10%';
-    statusText.textContent = 'Uploading & Reading file...';
+    statusText.textContent = 'Uploading & Processing file formatting...';
     statusText.style.color = '#4b5563';
-    btnCreate.disabled = true;
-    btnCreatePdf.disabled = true;
+    updateActionButtons(false);
 
     try {
-      let textResult = '';
+      let finalHtml = '';
 
-      if (file.type === 'application/pdf' || file.name.endsWith('.pdf')) {
+      if (file.name.endsWith('.docx')) {
+        // Read DOCX preserving HTML tags (Headings, Colors, Lists)
+        const arrayBuffer = await file.arrayBuffer();
+        progressBar.style.width = '60%';
+        
+        const result = await mammoth.convertToHtml({ arrayBuffer: arrayBuffer });
+        finalHtml = result.value;
+        progressBar.style.width = '90%';
+
+      } else if (file.type === 'application/pdf' || file.name.endsWith('.pdf')) {
+        // Read PDF and parse structure
         const arrayBuffer = await file.arrayBuffer();
         progressBar.style.width = '40%';
         
         const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-        const totalPages = pdf.numPages;
+        let extractedRawText = '';
 
-        for (let i = 1; i <= totalPages; i++) {
+        for (let i = 1; i <= pdf.numPages; i++) {
           const page = await pdf.getPage(i);
           const textContent = await page.getTextContent();
           const pageText = textContent.items.map(item => item.str).join(' ');
-          textResult += (i > 1 ? '\n\n---\n\n' : '') + pageText;
+          extractedRawText += pageText + '\n\n';
 
-          let currentProgress = 40 + Math.floor((i / totalPages) * 50);
+          let currentProgress = 40 + Math.floor((i / pdf.numPages) * 40);
           progressBar.style.width = currentProgress + '%';
         }
-      } else if (file.name.endsWith('.docx')) {
-        const arrayBuffer = await file.arrayBuffer();
-        progressBar.style.width = '60%';
-        
-        const result = await mammoth.extractRawText({ arrayBuffer: arrayBuffer });
-        textResult = result.value;
+        finalHtml = parseTextToFormattedHtml(extractedRawText);
         progressBar.style.width = '90%';
+
       } else {
-        textResult = await file.text();
+        // Plain Text File
+        const text = await file.text();
+        finalHtml = parseTextToFormattedHtml(text);
         progressBar.style.width = '90%';
       }
 
-      extractedContent = textResult;
-      document.getElementById('noteInput').value = textResult;
+      editor.innerHTML = finalHtml;
       
       progressBar.style.width = '100%';
-      statusText.textContent = '✓ Upload complete!';
+      statusText.textContent = '✓ Formatting preserved! Ready to download.';
       statusText.style.color = '#059669';
 
-      btnCreate.disabled = false;
-      btnCreatePdf.disabled = false;
+      updateActionButtons(true);
 
       setTimeout(() => {
         progressContainer.style.display = 'none';
@@ -483,112 +459,68 @@
     }
   }
 
-  // 3. Create Document Logic
-  function createDocument(type) {
-    const progressContainer = document.getElementById('progressContainer');
-    const progressBar = document.getElementById('progressBar');
-    const statusText = document.getElementById('statusText');
-    const btnViewDoc = document.getElementById('btnViewDoc');
-
-    progressContainer.style.display = 'block';
-    progressBar.style.width = '20%';
-    statusText.textContent = `Creating ${type.toUpperCase()} document pages...`;
-    statusText.style.color = '#4b5563';
-
-    setTimeout(() => { progressBar.style.width = '60%'; }, 300);
-
-    setTimeout(() => {
-      const rawText = document.getElementById('noteInput').value.trim();
-      const pageBlocks = rawText.split(/\n\s*---\s*\n/);
-
-      documentPages = pageBlocks.map(block => {
-        const lines = block.trim().split('\n');
-        return {
-          heading: lines[0] || 'Document Page',
-          content: lines.slice(1).join('\n') || lines[0]
-        };
-      });
-
-      progressBar.style.width = '100%';
-      statusText.textContent = '✓ Document Created Successfully!';
-      statusText.style.color = '#059669';
-
-      btnViewDoc.style.display = 'flex';
-
-      setTimeout(() => {
-        progressContainer.style.display = 'none';
-      }, 1000);
-
-    }, 800);
-  }
-
-  // 4. Open Document View Screen
-  function openViewScreen() {
-    document.getElementById('homeScreen').classList.add('hidden');
-    document.getElementById('viewScreen').style.display = 'block';
-    renderPaperPages();
-    window.scrollTo(0, 0);
-  }
-
-  // 5. Back to Home Screen
-  function goBackHome() {
-    document.getElementById('viewScreen').style.display = 'none';
-    document.getElementById('homeScreen').classList.remove('hidden');
-  }
-
-  // 6. Render A4 Paper Layout
-  function renderPaperPages() {
-    const container = document.getElementById('paperContainer');
-    container.innerHTML = '';
-
-    documentPages.forEach((p, idx) => {
-      const paper = document.createElement('div');
-      paper.className = 'paper';
-
-      paper.innerHTML = `
-        <div class="heading-out">${p.heading}</div>
-        <div class="para-out">${p.content}</div>
-        <div class="page-number">Page ${idx + 1} of ${documentPages.length}</div>
-      `;
-      container.appendChild(paper);
-    });
-  }
-
-  // 7. Download Word Document (.doc)
+  // 3. Download Formatted Word Document (.doc) with Original Colors and Layout
   function downloadWordDoc() {
-    let htmlContent = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><title>Leena Papers Document</title></head><body>`;
-    
-    documentPages.forEach((p) => {
-      htmlContent += `<div style="page-break-after:always; font-family:Arial, sans-serif; padding: 20px;">
-        <h1 style="color:#103828;">${p.heading}</h1>
-        <p style="color:#1e293b; font-size:14pt; line-height:1.6;">${p.content.replace(/\n/g, '<br>')}</p>
-      </div>`;
-    });
-    htmlContent += `</body></html>`;
+    const editorHTML = document.getElementById('noteInput').innerHTML;
+    if (!editorHTML.trim()) return;
 
-    const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+    let fullWordHTML = `
+      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head>
+        <meta charset="utf-8">
+        <title>Leena Papers Document</title>
+        <style>
+          body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #1e293b;
+            padding: 1in;
+          }
+          h1 { color: #103828; font-size: 18pt; margin-bottom: 12pt; border-bottom: 2px solid #1dbf73; padding-bottom: 4pt; }
+          h2 { color: #103828; font-size: 14pt; margin-top: 14pt; margin-bottom: 8pt; }
+          h3 { color: #103828; font-size: 12pt; margin-top: 10pt; margin-bottom: 6pt; }
+          p { margin-bottom: 8pt; }
+          ul, ol { margin-top: 0; margin-bottom: 10pt; padding-left: 20pt; }
+          li { margin-bottom: 4pt; }
+        </style>
+      </head>
+      <body>
+        ${editorHTML}
+      </body>
+      </html>`;
+
+    const blob = new Blob(['\ufeff', fullWordHTML], { type: 'application/msword' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = 'leena_paper_document.doc';
     a.click();
+    URL.revokeObjectURL(url);
   }
 
-  // 8. Download PDF Document (.pdf)
+  // 4. Download Formatted PDF Document (.pdf) preserving Styling and Structure
   function downloadPDFDoc() {
-    const element = document.getElementById('paperContainer');
+    const editorHTML = document.getElementById('noteInput').innerHTML;
+    if (!editorHTML.trim()) return;
+
+    const renderArea = document.getElementById('pdfRenderArea');
+    renderArea.innerHTML = editorHTML;
+
     const opt = {
-      margin:       0.3,
+      margin:       [0.5, 0.5, 0.5, 0.5],
       filename:     'leena_paper_document.pdf',
       image:        { type: 'jpeg', quality: 0.98 },
-      html2canvas:  { scale: 2 },
+      html2canvas:  { scale: 2, useCORS: true },
       jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
     };
 
-    html2pdf().set(opt).from(element).save();
+    html2pdf().set(opt).from(renderArea).save().then(() => {
+      renderArea.innerHTML = '';
+    });
   }
 
-  // 9. Terms Modal Functions
+  // 5. Terms Modal Functions
   function openTerms(e) {
     e.preventDefault();
     document.getElementById('termsModal').style.display = 'flex';
