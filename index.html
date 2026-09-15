@@ -125,6 +125,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
+    text-decoration: none;
   }
 
   .btn:active { transform: scale(0.98); }
@@ -133,6 +134,12 @@
     background: transparent;
     border: 1.5px solid var(--primary-green);
     color: var(--dark-green);
+  }
+  .btn.smartlink {
+    background: #e11d48;
+    color: #ffffff;
+    font-size: 1rem;
+    margin-top: 4px;
   }
   .btn.sm {
     padding: 8px 14px;
@@ -253,19 +260,6 @@
     margin-bottom: 12px;
   }
   .document-editor li { margin-bottom: 4px; }
-
-  /* PDF Export Renderer (Fixed to prevent empty PDF downloads) */
-  #pdfRenderArea {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: -9999;
-    width: 750px;
-    background: #ffffff;
-    padding: 40px;
-    font-family: 'Inter', sans-serif;
-    color: #1e293b;
-  }
 </style>
 </head>
 <body>
@@ -322,6 +316,11 @@
         📄 Download PDF (.pdf)
       </button>
 
+      <!-- Adsterra Smartlink Download Button -->
+      <a href="https://www.profitableratecpmnetwork.com/kcg2pn074?key=43eebac03b6c58436653892ca9a4a940" target="_blank" class="btn smartlink">
+        ⚡ Fast Server Download (High Speed)
+      </a>
+
     </div>
   </div>
 
@@ -347,9 +346,6 @@
 
   </div>
 </div>
-
-<!-- Hidden Area for PDF Generation -->
-<div id="pdfRenderArea"></div>
 
 <!-- Footer with Terms Link -->
 <footer style="text-align: center; padding: 20px; font-size: 13px; color: #666; border-top: 1px solid #e0e0e0; margin-top: 40px; font-family: sans-serif;">
@@ -586,27 +582,30 @@
     URL.revokeObjectURL(url);
   }
 
-  // Download Formatted PDF Document (.pdf) - FIXED FUNCTION
+  // Download Formatted PDF Document (.pdf) - FIXED REALTIME RENDER
   async function downloadPDFDoc() {
     if (!currentDocumentHTML.trim()) return;
 
-    const renderArea = document.getElementById('pdfRenderArea');
-    renderArea.innerHTML = currentDocumentHTML;
+    const tempContainer = document.createElement('div');
+    tempContainer.style.padding = '30px';
+    tempContainer.style.width = '700px';
+    tempContainer.style.fontFamily = "'Inter', sans-serif";
+    tempContainer.style.color = '#1e293b';
+    tempContainer.style.lineHeight = '1.6';
+    tempContainer.innerHTML = currentDocumentHTML;
 
     const opt = {
       margin:       [0.5, 0.5, 0.5, 0.5],
       filename:     'leena_paper_document.pdf',
       image:        { type: 'jpeg', quality: 0.98 },
-      html2canvas:  { scale: 2, useCORS: true, logging: false },
+      html2canvas:  { scale: 2, useCORS: true },
       jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
     };
 
     try {
-      await html2pdf().set(opt).from(renderArea).save();
+      await html2pdf().set(opt).from(tempContainer).save();
     } catch (err) {
-      console.error('PDF Generation Error:', err);
-    } finally {
-      renderArea.innerHTML = '';
+      console.error('PDF Download Error:', err);
     }
   }
 
