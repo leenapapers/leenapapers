@@ -254,11 +254,12 @@
   }
   .document-editor li { margin-bottom: 4px; }
 
-  /* Invisible PDF Export Renderer */
+  /* PDF Export Renderer (Fixed to prevent empty PDF downloads) */
   #pdfRenderArea {
-    position: absolute;
-    left: -9999px;
-    top: -9999px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -9999;
     width: 750px;
     background: #ffffff;
     padding: 40px;
@@ -585,8 +586,8 @@
     URL.revokeObjectURL(url);
   }
 
-  // Download Formatted PDF Document (.pdf)
-  function downloadPDFDoc() {
+  // Download Formatted PDF Document (.pdf) - FIXED FUNCTION
+  async function downloadPDFDoc() {
     if (!currentDocumentHTML.trim()) return;
 
     const renderArea = document.getElementById('pdfRenderArea');
@@ -596,13 +597,17 @@
       margin:       [0.5, 0.5, 0.5, 0.5],
       filename:     'leena_paper_document.pdf',
       image:        { type: 'jpeg', quality: 0.98 },
-      html2canvas:  { scale: 2, useCORS: true },
+      html2canvas:  { scale: 2, useCORS: true, logging: false },
       jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
     };
 
-    html2pdf().set(opt).from(renderArea).save().then(() => {
+    try {
+      await html2pdf().set(opt).from(renderArea).save();
+    } catch (err) {
+      console.error('PDF Generation Error:', err);
+    } finally {
       renderArea.innerHTML = '';
-    });
+    }
   }
 
   // Terms Modal Functions
