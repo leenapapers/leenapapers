@@ -135,12 +135,6 @@
     border: 1.5px solid var(--primary-green);
     color: var(--dark-green);
   }
-  .btn.smartlink {
-    background: #e11d48;
-    color: #ffffff;
-    font-size: 1rem;
-    margin-top: 4px;
-  }
   .btn.sm {
     padding: 8px 14px;
     font-size: 0.85rem;
@@ -264,14 +258,11 @@
 </head>
 <body>
 
-
-
 <header>
   <div class="brand">leena <span>paper</span></div>
   <span style="font-size: 0.8rem; opacity: 0.8;">Mobile Doc Editor</span>
 </header>
 
-<!-- MAIN APP SCREEN -->
 <!-- MAIN APP SCREEN -->
 <div class="container">
 
@@ -300,7 +291,7 @@
       
       <!-- View / Edit Document Button -->
       <button class="btn outline" id="btnEditDoc" onclick="openEditorModal()">
-        ✏️ View / Edit Document Content
+         View / Edit Document Content
       </button>
 
       <!-- Progress Bar & Status -->
@@ -309,26 +300,49 @@
       </div>
       <div class="status-text" id="statusText">Upload a file or click View/Edit to type content.</div>
 
-      <!-- 🎯 ADSTERRA RECTANGLE / NATIVE AD PLACEHOLDER -->
+      <!-- ADSTERRA RECTANGLE / NATIVE AD PLACEHOLDER -->
       <div style="text-align: center; margin: 5px 0;">
          <!-- Paste Adsterra Native/300x250 Ad Code Here -->
       </div>
 
       <!-- Direct Download Action Buttons -->
       <button class="btn dark" id="btnDownloadWord" onclick="downloadWordDoc()" disabled>
-        📥 Download Word (.doc)
+        Download Word (.doc)
       </button>
 
       <button class="btn dark" id="btnDownloadPdf" onclick="downloadPDFDoc()" disabled style="background: #092419;">
-        📄 Download PDF (.pdf)
+        Download PDF (.pdf)
       </button>
 
-      <!-- Adsterra Smartlink Download Button -->
-      <a href="https://www.profitableratecpmnetwork.com/kcg2pn074?key=43eebac03b6c58436653892ca9a4a940" target="_blank" class="btn smartlink">
-        ⚡ Fast Server Download (High Speed)
-      </a>
-
     </div>
+  </div>
+
+  <!-- FAQ & Info Section (Updated for Privacy & Security) -->
+  <div class="card" style="margin-top: 30px;">
+    <h2>Why Use Leena Papers Mobile Document Editor?</h2>
+    <p>Leena Papers is a lightweight, high-speed mobile document editor and converter. Easily convert PDF to Word, edit formatted documents on mobile browsers, and export files without losing formatting. We prioritize your privacy and data security above all else.</p>
+    
+    <h3>🚀 Key Features & Security:</h3>
+    <ul>
+      <li><strong>100% Free & Fast:</strong> No subscriptions, no hidden fees, and no registration required.</li>
+      <li><strong>Ultimate Privacy (Secure Browser):</strong> Your documents are processed entirely inside your local browser. We use advanced secure browser technology so your data never leaves your device.</li>
+      <li><strong>Zero Server Uploads:</strong> Unlike other online tools, no files, texts, or personal data are ever uploaded to any external server. Your sensitive documents remain 100% safe.</li>
+      <li><strong>Preserve Formatting:</strong> Keeps original font colors, bullet lists, headers, and document structures intact during conversions.</li>
+    </ul>
+
+    <h3> Frequently Asked Questions (FAQ)</h3>
+    
+    <p><strong>Q: Is my personal data and document content safe?</strong><br>
+    A: Yes, absolutely! We <strong>do not</strong> have servers that store your files. Everything you upload, edit, or convert is processed securely inside your own web browser's memory. Once you close the tab or refresh the page, your data is completely gone.</p>
+
+    <p><strong>Q: Can I use this for confidential office or legal documents?</strong><br>
+    A: Yes. Because of our strict "zero server upload" client-side architecture, Leena Papers is the perfect tool for handling highly confidential business, legal, or personal documents safely without risking data leaks.</p>
+
+    <p><strong>Q: Is Leena Papers free for commercial use?</strong><br>
+    A: Yes, it is 100% free forever for students, professionals, and businesses.</p>
+    
+    <p><strong>Q: Can I edit Word documents directly on my mobile phone?</strong><br>
+    A: Yes! You can upload .docx, .pdf, or .txt files, edit them easily inside our interactive mobile-friendly paper editor, and download the final version instantly to your device.</p>
   </div>
 
 </div>
@@ -339,10 +353,10 @@
     
     <!-- Modal Header with SAVE and CLOSE Buttons -->
     <div class="modal-header">
-      <h3>✏️ View & Edit Document</h3>
+      <h3> View & Edit Document</h3>
       <div style="display: flex; gap: 8px;">
         <button class="btn sm" onclick="saveDocumentEdits()">💾 Save Changes</button>
-        <button class="btn outline sm" style="color: #fff; border-color: #fff;" onclick="closeEditorModal()">❌ Close</button>
+        <button class="btn outline sm" style="color: #fff; border-color: #fff;" onclick="closeEditorModal()"> Close</button>
       </div>
     </div>
 
@@ -589,7 +603,7 @@
     URL.revokeObjectURL(url);
   }
 
-  // Download Formatted PDF Document (.pdf) - FIXED REALTIME RENDER
+  // Download Formatted PDF Document (.pdf)
   async function downloadPDFDoc() {
     if (!currentDocumentHTML.trim()) return;
 
@@ -624,25 +638,8 @@
   function closeTerms() {
     document.getElementById('termsModal').style.display = 'none';
   }
-    <div class="card" style="margin-top: 30px;">
-  <h2>Why Use Leena Papers Mobile Document Editor?</h2>
-  <p>Leena Papers is a lightweight, high-speed mobile document editor and converter. Easily convert PDF to Word, edit formatted documents on mobile browsers, and export PDF files without losing formatting.</p>
-  
-  <h3>Key Features:</h3>
-  <ul>
-    <li><strong>100% Free & Fast:</strong> No subscriptions or registration required.</li>
-    <li><strong>100% Client-Side Privacy:</strong> Your documents are processed entirely inside your local browser.secure No files are uploaded to any external server.</li>
-    <li><strong>Preserve Formatting:</strong> Keeps original font colors, bullet lists, headers, and document structures intact.</li>
-  </ul>
-
-  <h3>Frequently Asked Questions (FAQ)</h3>
-  <p><strong>Q: Is Leena Papers free for commercial use?</strong><br>
-  A: Yes, it is 100% free for students, professionals, and businesses.</p>
-  
-  <p><strong>Q: Can I edit Word documents on mobile browsers?</strong><br>
-  A: Yes, you can upload .docx, .pdf, or .txt files, edit them inside our interactive paper modal, and download them instantly.</p>
-</div>
 </script>
+
 <script src="https://pl31339907.profitableratecpmnetwork.com/28/f3/5b/28f35b080e98b55fe4bdcee68b6263c0.js"></script>
 </body>
 </html>
